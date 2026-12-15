@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Youtube } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import emailjs from '@emailjs/browser'
@@ -140,22 +140,42 @@ export default function Contact() {
             </div>
 
             <div className="flex gap-3">
-              {[
-  {
-    icon: <Facebook size={18} />,
-    href: 'https://www.facebook.com/profile.php?id=61552753215844',
-  },
-  {
-    icon: <Instagram size={18} />,
-    href: 'https://instagram.com',
-  },
-  {
-    icon: <Youtube size={18} />,
-    href: 'https://youtube.com',
-  },
-].map(({ icon, href }, i) => (
-                <a key={i} href={href} target="_blank" rel="noreferrer"
-                  className="w-10 h-10 rounded-full bg-primary-500 hover:bg-secondary-500 text-white flex items-center justify-center transition-colors">
+              {(
+                [
+                  {
+                    icon: <Facebook size={18} />,
+                    href: 'https://www.facebook.com/profile.php?id=61552753215844',
+                  },
+                  {
+                    icon: <Instagram size={18} />,
+                    href: 'https://instagram.com',
+                  },
+                  {
+                    icon: (
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.76 1.52V6.84a4.84 4.84 0 0 1-1-.15z" />
+                      </svg>
+                    ),
+                    href: 'https://www.tiktok.com/@mountmoriahschool?is_from_webapp=1&sender_device=pc',
+                    rel: 'noopener noreferrer',
+                    ariaLabel: 'TikTok',
+                  },
+                ] as { icon: JSX.Element; href: string; rel?: string; ariaLabel?: string }[]
+              ).map(({ icon, href, rel, ariaLabel }, i) => (
+                <a
+                  key={i}
+                  href={href}
+                  target="_blank"
+                  rel={rel ?? 'noreferrer'}
+                  aria-label={ariaLabel}
+                  className="w-10 h-10 rounded-full bg-primary-500 hover:bg-secondary-500 text-white flex items-center justify-center transition-colors"
+                >
                   {icon}
                 </a>
               ))}
