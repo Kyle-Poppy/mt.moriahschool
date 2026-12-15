@@ -121,6 +121,26 @@ export default function About() {
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-500 mb-4">Our Team</h2>
             <p className="text-gray-500 max-w-xl mx-auto">Dedicated professionals committed to shaping the next generation with faith, expertise and love.</p>
           </div>
+
+          <div className="mt-10 max-w-5xl mx-auto">
+            <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 bg-white">
+              <img
+                src="/images/CTAsection-background.jpeg"
+                alt="Mount Moriah International Christian School Leadership and Staff Team"
+                className="w-full h-auto max-h-[540px] object-cover object-top block"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="px-6 py-4 bg-white border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <p className="text-sm font-semibold text-primary-500">
+                  Mount Moriah International Christian School — Leadership &amp; Teaching Staff
+                </p>
+                <span className="text-xs font-semibold uppercase tracking-wider text-secondary-500">
+                  Faith, Excellence &amp; Character
+                </span>
+              </div>
+            </div>
+          </div>
           
           {/* THE TEAM GRID IS COMMENTED OUT BELOW. Remove the {/* and */} {/* to show the pictures again. */}
           {/* 
