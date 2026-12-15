@@ -55,7 +55,7 @@ export default function About() {
 
       {/* About content */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
             <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">Who We Are</p>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-500 mb-6">
@@ -97,7 +97,7 @@ export default function About() {
 
       {/* Vision & Mission */}
       <section id="vision" className="py-20 bg-primary-50">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white rounded-2xl p-8 shadow-sm border-t-4 border-primary-500">
             <h3 className="font-heading text-2xl font-bold text-primary-500 mb-4">Our Vision</h3>
             <p className="text-gray-600 leading-relaxed">
@@ -115,7 +115,7 @@ export default function About() {
 
       {/* Team */}
       <section id="team" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
           <div className="text-center mb-12">
             <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">Leadership</p>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-500 mb-4">Our Team</h2>

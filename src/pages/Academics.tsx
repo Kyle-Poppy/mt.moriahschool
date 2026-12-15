@@ -76,7 +76,7 @@ export default function Academics() {
       </div>
 
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
           <div className="text-center mb-14">
             <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">Learning & Growth</p>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-500 mb-4">Our Academic Programmes</h2>

@@ -8,7 +8,7 @@ const stats = [
 export default function Stats() {
   return (
     <section className="bg-secondary-500 py-12">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {stats.map((s) => (
             <div key={s.label}>

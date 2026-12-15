@@ -27,7 +27,7 @@ const events = [
 export default function Events() {
   return (
     <section id="events" className="py-20 bg-primary-50">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
         <div className="text-center mb-12">
           <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">What's Happening</p>
           <h2 className="section-title">Our Events Calendar</h2>

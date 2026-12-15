@@ -69,7 +69,7 @@ export default function Navbar() {
         scrolled ? 'bg-white shadow-lg' : 'bg-white shadow-md'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 flex items-center justify-between h-20">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
           {!logoError ? (

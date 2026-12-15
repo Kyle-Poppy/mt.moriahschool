@@ -42,7 +42,7 @@ export default function Testimonials() {
 
   return (
     <section className="py-20 bg-primary-500">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
         <div className="text-center mb-12">
           <p className="text-secondary-300 font-semibold text-sm tracking-widest uppercase mb-2">Parent Voices</p>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">What They Say About Us</h2>

@@ -83,7 +83,7 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
-        <div className="max-w-7xl mx-auto px-6 w-full">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
           <div className="max-w-2xl">
             <div className="mb-5">
               <img

@@ -30,7 +30,7 @@ const news = [
 export default function News() {
   return (
     <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
         <div className="text-center mb-12">
           <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">Stay Informed</p>
           <h2 className="section-title">Latest News</h2>

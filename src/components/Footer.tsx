@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary-900 text-white">
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3 mb-4">
@@ -166,7 +166,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-primary-700">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-primary-400">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-primary-400">
           <p>© {new Date().getFullYear()} Mount Moriah International Christian School. All Rights Reserved.</p>
           <p>Learning Today for a Better Tomorrow.</p>
         </div>

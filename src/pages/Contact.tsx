@@ -80,7 +80,7 @@ export default function Contact() {
       </div>
 
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-14">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-2 gap-14">
           {/* Info */}
           <div>
             <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">Get In Touch</p>

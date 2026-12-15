@@ -79,7 +79,7 @@ export default function VideoGallery() {
       </div>
 
       <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
           <div className="text-center mb-10">
             <h2 className="font-heading text-3xl font-bold text-primary-500 mb-3">School Life at Mount Moriah</h2>
             <div className="flex justify-center gap-8 mb-10 flex-wrap">

@@ -82,7 +82,7 @@ export default function Publications() {
 
       {/* Bento Grid Resources */}
       <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 grid grid-cols-1 md:grid-cols-3 gap-6">
 
           {/* Featured Bento Box: Fee Structure */}
           <div className="md:col-span-2 group relative rounded-[2rem] overflow-hidden bg-gray-50 flex flex-col justify-end min-h-[360px] p-10 hover:shadow-xl transition-all duration-500">

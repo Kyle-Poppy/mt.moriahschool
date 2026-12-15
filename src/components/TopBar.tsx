@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 
 export default function TopBar() {
   return (
-    <div className="bg-primary-500 text-white text-sm py-2 px-4 hidden md:block">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+    <div className="bg-primary-500 text-white text-sm py-2 hidden md:block">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 flex justify-between items-center">
         <div className="flex items-center gap-6">
           <a href="tel:+254741869181"
   className="flex items-center gap-1 hover:text-secondary-300 transition-colors">

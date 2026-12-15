@@ -86,7 +86,7 @@ export default function Admissions() {
 
       {/* Level cards */}
       <section className="pb-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 space-y-10">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14 space-y-10">
           {levels.map((l) => (
             <div key={l.id} id={l.id}
               className="bg-white rounded-2xl shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-2">
@@ -118,7 +118,7 @@ export default function Admissions() {
 
       {/* Process */}
       <section className="py-20 bg-primary-500">
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-white mb-3">Admission Process</h2>
             <p className="text-primary-200">Simple, transparent and welcoming — here's how to join the Mount Moriah family.</p>

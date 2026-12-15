@@ -18,7 +18,7 @@ const images = [
 export default function PhotoGallery() {
   return (
     <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="w-full max-w-none px-4 sm:px-8 lg:px-14">
         <div className="text-center mb-12">
           <p className="text-secondary-500 font-semibold text-sm tracking-widest uppercase mb-2">School Life</p>
           <h2 className="section-title">A Place Where Your Child Will Grow!</h2>
