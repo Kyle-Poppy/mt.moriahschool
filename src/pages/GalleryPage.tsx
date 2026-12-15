@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { X } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 
 const photos = [
@@ -285,7 +285,7 @@ const categories = [
 ]
 
 export default function GalleryPage() {
-  const [selectedPhoto, setSelectedPhoto] = useState<(typeof photos)[0] | null>(null)
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [activeCategory, setActiveCategory] = useState('All')
   const filteredPhotos =
   activeCategory === 'All'
@@ -293,6 +293,52 @@ export default function GalleryPage() {
     : photos.filter(
         (photo) => photo.category === activeCategory
       )
+
+  const selectedPhoto =
+    selectedIndex !== null ? filteredPhotos[selectedIndex] ?? null : null
+
+  const handlePrev = (e?: React.MouseEvent) => {
+    e?.stopPropagation()
+    setSelectedIndex((prev) =>
+      prev === null || filteredPhotos.length === 0
+        ? null
+        : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+    )
+  }
+
+  const handleNext = (e?: React.MouseEvent) => {
+    e?.stopPropagation()
+    setSelectedIndex((prev) =>
+      prev === null || filteredPhotos.length === 0
+        ? null
+        : (prev + 1) % filteredPhotos.length
+    )
+  }
+
+  useEffect(() => {
+    if (selectedIndex === null) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedIndex(null)
+      } else if (e.key === 'ArrowLeft') {
+        setSelectedIndex((prev) =>
+          prev === null || filteredPhotos.length === 0
+            ? null
+            : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+        )
+      } else if (e.key === 'ArrowRight') {
+        setSelectedIndex((prev) =>
+          prev === null || filteredPhotos.length === 0
+            ? null
+            : (prev + 1) % filteredPhotos.length
+        )
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedIndex, filteredPhotos.length])
 
   return (
     <>
@@ -357,7 +403,7 @@ export default function GalleryPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {filteredPhotos.map((p, i) => (
-              <div key={i} onClick={() => setSelectedPhoto(p)}
+              <div key={i} onClick={() => setSelectedIndex(i)}
                 className="aspect-square rounded-2xl overflow-hidden group cursor-pointer relative shadow-md hover:shadow-xl transition-all duration-300">
                 <img src={p.src} alt={`${p.caption} - Mount Moriah International Christian School`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute top-3 left-3 bg-primary-500/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
@@ -375,24 +421,50 @@ export default function GalleryPage() {
             {/* Lightbox */}
       {selectedPhoto !== null && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
-          onClick={() => setSelectedPhoto(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setSelectedIndex(null)}
         >
           <button
-            className="absolute top-4 right-4 text-white"
-            onClick={() => setSelectedPhoto(null)}
+            type="button"
+            aria-label="Close"
+            className="absolute top-4 right-4 z-10 text-white hover:text-gray-300 transition-colors p-1"
+            onClick={(e) => {
+              e.stopPropagation()
+              setSelectedIndex(null)
+            }}
           >
             <X size={30} />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Previous photo"
+            onClick={handlePrev}
+            className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 hover:bg-black/75 text-white border border-white/20 flex items-center justify-center transition-colors"
+          >
+            <ChevronLeft size={20} />
           </button>
 
           <img
             src={selectedPhoto.src}
             alt={`${selectedPhoto.caption} - Mount Moriah International Christian School`}
-            className="max-w-full max-h-full rounded-lg shadow-2xl"
+            className="max-w-[calc(100vw-6rem)] sm:max-w-[calc(100vw-9rem)] max-h-[85vh] object-contain rounded-lg shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />
 
-          <div className="absolute bottom-6 text-white text-sm font-medium">
+          <button
+            type="button"
+            aria-label="Next photo"
+            onClick={handleNext}
+            className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 hover:bg-black/75 text-white border border-white/20 flex items-center justify-center transition-colors"
+          >
+            <ChevronRight size={20} />
+          </button>
+
+          <div
+            className="absolute bottom-6 text-white text-sm font-medium"
+            onClick={(e) => e.stopPropagation()}
+          >
             {selectedPhoto.caption}
           </div>
         </div>
