@@ -1,13 +1,46 @@
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Helmet } from 'react-helmet-async'
 import emailjs from '@emailjs/browser'
 
+const SUBMISSION_STORAGE_KEY = 'mmics_contact_submissions'
+const COOLDOWN_MS = 60 * 1000
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000
+const MAX_SUBMISSIONS_PER_HOUR = 3
+const MIN_FILL_TIME_MS = 3000
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const URL_REGEX = /(?:https?:\/\/|www\.)\S+/gi
+
+function getRecentSubmissions(now: number): number[] {
+  try {
+    const raw = localStorage.getItem(SUBMISSION_STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(
+      (ts): ts is number => typeof ts === 'number' && Number.isFinite(ts) && now - ts < RATE_LIMIT_WINDOW_MS
+    )
+  } catch {
+    return []
+  }
+}
+
+function saveRecentSubmissions(timestamps: number[]) {
+  try {
+    localStorage.setItem(SUBMISSION_STORAGE_KEY, JSON.stringify(timestamps))
+  } catch {
+    // Ignore storage quota / private mode errors
+  }
+}
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
+  const [honeypot, setHoneypot] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const formMountedAt = useRef<number>(Date.now())
+  const resetTimerRef = useRef<number | null>(null)
 
   // Your exact EmailJS credentials
   const SERVICE_ID = 'service_9d9t7qc'
@@ -17,39 +50,122 @@ export default function Contact() {
   useEffect(() => {
     // Initialize EmailJS securely on component load
     emailjs.init(PUBLIC_KEY)
+    formMountedAt.current = Date.now()
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current)
+      }
+    }
   }, [PUBLIC_KEY])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (isSubmitting) return
 
-    setIsSubmitting(true)
     setErrorMessage('')
+
+    // Layer 1: Hidden honeypot trap — silently drop bot submissions
+    if (honeypot.trim() !== '') {
+      setSubmitted(true)
+      setForm({ name: '', email: '', phone: '', subject: '', message: '' })
+      setHoneypot('')
+      resetTimerRef.current = window.setTimeout(() => {
+        setSubmitted(false)
+        formMountedAt.current = Date.now()
+      }, 3000)
+      return
+    }
+
+    const now = Date.now()
+
+    // Layer 2: Human minimum fill-time check (3 seconds)
+    if (now - formMountedAt.current < MIN_FILL_TIME_MS) {
+      setErrorMessage('Please take a moment to review your message before submitting.')
+      return
+    }
+
+    // Layer 3: Rate limiting (60s cooldown & max 3 messages per 60 minutes)
+    const recentSubmissions = getRecentSubmissions(now)
+    if (recentSubmissions.length >= MAX_SUBMISSIONS_PER_HOUR) {
+      setErrorMessage(
+        'You have reached the limit of 3 messages per hour. Please call us directly on +254 741 869 181 or +254 777 869 181.'
+      )
+      return
+    }
+
+    const lastSubmission = recentSubmissions[recentSubmissions.length - 1]
+    if (lastSubmission !== undefined && now - lastSubmission < COOLDOWN_MS) {
+      const secondsRemaining = Math.ceil((COOLDOWN_MS - (now - lastSubmission)) / 1000)
+      setErrorMessage(
+        `Message sent. Please wait ${secondsRemaining} seconds before sending another message.`
+      )
+      return
+    }
+
+    // Layer 4: Input & spam-link validation
+    const trimmedName = form.name.trim()
+    const trimmedEmail = form.email.trim()
+    const trimmedPhone = form.phone.trim()
+    const trimmedSubject = form.subject.trim()
+    const trimmedMessage = form.message.trim()
+
+    if (trimmedName.length < 2 || trimmedName.length > 80) {
+      setErrorMessage('Please enter your full name (2 to 80 characters).')
+      return
+    }
+
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      setErrorMessage('Please enter a valid email address.')
+      return
+    }
+
+    if (!trimmedSubject) {
+      setErrorMessage('Please select a subject.')
+      return
+    }
+
+    if (trimmedMessage.length < 10 || trimmedMessage.length > 1500) {
+      setErrorMessage('Please enter a message between 10 and 1500 characters.')
+      return
+    }
+
+    const urlMatches = trimmedMessage.match(URL_REGEX) ?? []
+    if (urlMatches.length >= 2) {
+      setErrorMessage('Please remove website links from your message before sending.')
+      return
+    }
+
+    setIsSubmitting(true)
 
     try {
       const templateParams = {
-        from_name: form.name,
-        from_email: form.email,
-        phone: form.phone,
-        subject: form.subject,
-        message: form.message,
+        from_name: trimmedName,
+        from_email: trimmedEmail,
+        phone: trimmedPhone,
+        subject: trimmedSubject,
+        message: trimmedMessage,
       }
 
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
 
-      // Trigger success state, empty form, and start a 3-second cooldown guard
+      const updatedSubmissions = [...recentSubmissions, Date.now()]
+      saveRecentSubmissions(updatedSubmissions)
+
+      // Trigger success state, empty form, and restore form after 3 seconds (60s cooldown remains enforced)
       setSubmitted(true)
       setForm({ name: '', email: '', phone: '', subject: '', message: '' })
 
-      setTimeout(() => {
+      resetTimerRef.current = window.setTimeout(() => {
         setSubmitted(false)
         setIsSubmitting(false)
+        formMountedAt.current = Date.now()
       }, 3000)
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('EmailJS Error Details:', error)
+      const emailJsError = error as { text?: string } | null
       // Show the exact error text from EmailJS if available to make debugging easy
-      setErrorMessage(error?.text || 'Failed to send message. Please check your network or ad-blocker.')
+      setErrorMessage(emailJsError?.text || 'Failed to send message. Please check your network or ad-blocker.')
       setIsSubmitting(false)
     }
   }
@@ -193,6 +309,7 @@ export default function Contact() {
                 </div>
                 <h3 className="font-heading text-2xl font-bold text-primary-500 mb-2">Message Sent!</h3>
                 <p className="text-gray-600">Thank you for reaching out. Our team will get back to you within 2 business days.</p>
+                <p className="text-xs text-gray-500 mt-3">Please wait 60 seconds before sending another message.</p>
               </div>
             ) : (
               <>
@@ -202,11 +319,22 @@ export default function Contact() {
                     {errorMessage}
                   </div>
                 )}
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <form onSubmit={handleSubmit} className="space-y-4 relative">
+                  {/* Hidden honeypot field for bots */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only !m-0"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 !mt-0">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
-                      <input required value={form.name} onChange={e => setForm({...form, name: e.target.value})}
+                      <input required minLength={2} maxLength={80} value={form.name} onChange={e => setForm({...form, name: e.target.value})}
                         className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-300"
                         placeholder="Your full name" />
                     </div>
@@ -237,7 +365,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Message *</label>
-                    <textarea required rows={5} value={form.message} onChange={e => setForm({...form, message: e.target.value})}
+                    <textarea required minLength={10} maxLength={1500} rows={5} value={form.message} onChange={e => setForm({...form, message: e.target.value})}
                       className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-300 resize-none"
                       placeholder="How can we help you?" />
                   </div>
